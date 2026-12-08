@@ -1537,7 +1537,7 @@ buildGalleries();
 if(new URLSearchParams(location.search).get('mode')==='tv')buildTv();
 // авто-відкриття анкети для QR / прямого лінка: ...#survey або ?anketa=1
 (function(){var p=new URLSearchParams(location.search);if(location.hash==='#survey'||p.get('anketa')){setTimeout(showSurvey,350);}})();
-// лічильник «під капотом» як у корені (abacus) — окремий ключ лише для сайту департаменту
+// лічильник переглядів — власний self-hosted JSON (/views.json на нашому сервері)
 fetch("https://partnership.rnd-avrora.com.ua/views.json",{cache:"no-store"}).then(r=>r.json()).then(d=>{if(d&&typeof d.value==="number")document.getElementById("vc").textContent=d.value.toLocaleString("uk-UA")}).catch(()=>{});
 </script>
 </body>
