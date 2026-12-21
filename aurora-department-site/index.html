@@ -161,6 +161,16 @@
   .comm-body a.clink{font-weight:700;color:#c9a800;cursor:pointer;width:fit-content}
   html[data-theme="night"] .comm-body a.clink{color:#ffdd00}
   .press-wrap{margin-top:34px}
+  .press-groups{display:grid;grid-template-columns:1fr 1fr;gap:26px 44px;margin-top:20px}
+  .press-group{min-width:0}
+  .pg-title{font-size:12.5px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;color:var(--grey);margin:0 0 12px;padding-bottom:9px;border-bottom:1px solid var(--line)}
+  .pg-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:13px}
+  .pg-list a{display:block;text-decoration:none}
+  .pm-ttl{display:block;font-size:14.5px;font-weight:600;color:var(--ink);line-height:1.4}
+  .pm-src{display:block;margin-top:3px;font-size:12px;font-weight:700;color:var(--grey)}
+  .pg-list a:hover .pm-ttl{color:#c9a800}
+  html[data-theme="night"] .pg-list a:hover .pm-ttl{color:#ffdd00}
+  @media(max-width:700px){.press-groups{grid-template-columns:1fr;gap:22px}}
   .press-toggle{display:inline-flex;align-items:center;gap:10px;background:transparent;border:0;cursor:pointer;font-family:inherit;padding:4px 0}
   .press-caret{font-size:13px;color:var(--grey);transition:transform .2s}
   .press-wrap:not(.collapsed) .press-caret{transform:rotate(180deg)}
@@ -747,40 +757,58 @@
         </div>
       </div>
     </div>
-    <div class="press-wrap collapsed" hidden>
-      <button class="press-toggle" type="button" aria-expanded="false" onclick="var w=this.closest('.press-wrap');var o=w.classList.toggle('collapsed');this.setAttribute('aria-expanded',(!o).toString())">
-        <span class="kicker" data-i="pressKick">Преса про нас</span>
-        <span class="press-caret" aria-hidden="true">▾</span>
-      </button>
-      <div class="press-grid">
-        <a class="press-tile" href="https://interfax.com.ua/news/economic/1158770.html" target="_blank" rel="noopener">
-          <img src="community/press-interfax.jpg" alt="">
-          <div class="pt-body"><span class="pt-src">Interfax-Україна · 13.04.2026</span><span class="pt-title">«Аврора» запустила власну платформу моніторингу роботи генераторів (Avrora G.C.S.)</span><span class="pt-go" data-i="pressGo">Читати →</span></div>
-        </a>
-        <a class="press-tile" href="https://speka.ua/news/si-dopomagaje-raxuvati-pokupciv-avrora-stvorila-vlasnu-sistemu-dlya-analizu-trafiku-v-magazinax-pnnlr7" target="_blank" rel="noopener">
-          <img src="community/press-speka.jpg" alt="">
-          <div class="pt-body"><span class="pt-src">Speka</span><span class="pt-title">ШІ допомагає рахувати покупців: «Аврора» створила власну систему аналізу трафіку</span><span class="pt-go" data-i="pressGo">Читати →</span></div>
-        </a>
-        <a class="press-tile" href="https://rau.ua/novyni/novini-partneriv/avrora-rozshirjuie-r-d-komandu/" target="_blank" rel="noopener">
-          <img src="community/press-rau-rd.jpg" alt="">
-          <div class="pt-body"><span class="pt-src">RAU · 22.08.2025</span><span class="pt-title">«Аврора» розширює R&amp;D команду: залучає студентів до реальних проєктів</span><span class="pt-go" data-i="pressGo">Читати →</span></div>
-        </a>
-        <a class="press-tile" href="https://dev.ua/news/avrora-rozshyriuie-rd-komandu-iak-kompaniia-zaluchaie-studentiv-do-realnykh-proiektiv-1755690275" target="_blank" rel="noopener">
-          <img src="community/press-devua.jpg" alt="">
-          <div class="pt-body"><span class="pt-src">dev.ua · 08.2025</span><span class="pt-title">«Аврора» розширює R&amp;D команду: як компанія залучає студентів до реальних проєктів</span><span class="pt-go" data-i="pressGo">Читати →</span></div>
-        </a>
-        <a class="press-tile" href="https://hmarochos.kiev.ua/2025/09/04/studenty-litnoyi-shkoly-aurora-students-rozpochaly-stazhuvannya-v-merezhi-avrora/" target="_blank" rel="noopener">
-          <img src="community/press-hmarochos.jpg" alt="">
-          <div class="pt-body"><span class="pt-src">Хмарочос · 04.09.2025</span><span class="pt-title">Студенти літньої школи AURORA STUDENTS розпочали стажування в мережі «Аврора»</span><span class="pt-go" data-i="pressGo">Читати →</span></div>
-        </a>
-        <a class="press-tile" href="https://happymonday.ua/yak-avrora-zaluchaye-studentiv" target="_blank" rel="noopener">
-          <img src="community/press-hm1.jpg" alt="">
-          <div class="pt-body"><span class="pt-src">Happy Monday · 08.09.2025</span><span class="pt-title">Молодь у R&amp;D: як «Аврора» залучає студентів до інноваційних проєктів</span><span class="pt-go" data-i="pressGo">Читати →</span></div>
-        </a>
-        <a class="press-tile" href="https://happymonday.ua/aurora-students-2025" target="_blank" rel="noopener">
-          <img src="community/press-hm2.jpg" alt="">
-          <div class="pt-body"><span class="pt-src">Happy Monday</span><span class="pt-title">«Аврора» запрошує студентів до літньої школи AURORA STUDENTS</span><span class="pt-go" data-i="pressGo">Читати →</span></div>
-        </a>
+    <div class="press-wrap">
+      <span class="kicker" data-i="pressKick">Преса та медіа про нас</span>
+      <div class="press-groups">
+
+        <div class="press-group">
+          <h4 class="pg-title">Відео</h4>
+          <ul class="pg-list">
+            <li><a href="https://www.youtube.com/watch?v=gLRtKnA3w80" target="_blank" rel="noopener"><b class="pm-ttl">Вайбкодинг: революція в IT чи катастрофа для безпеки даних? Чесний розбір</b><span class="pm-src">dev.ua · подкаст · 27.08.2026</span></a></li>
+            <li><a href="https://www.youtube.com/watch?v=3w70Nds-TVM" target="_blank" rel="noopener"><b class="pm-ttl">Нова ЕКОНОМІЧНА РЕАЛЬНІСТЬ! Як бізнес в Україні бореться за клієнтів під час війни</b><span class="pm-src">Апостроф TV · RAU Expo · 15.06.2026</span></a></li>
+          </ul>
+        </div>
+
+        <div class="press-group">
+          <h4 class="pg-title">Продукти та R&amp;D</h4>
+          <ul class="pg-list">
+            <li><a href="https://speka.ua/news/vid-pidraxunku-pokupciv-do-grafikiv-personalu-yaki-korisni-rozrobki-dlya-biznesu-stvorila-avrora-v5x54q" target="_blank" rel="noopener"><b class="pm-ttl">«Аврора» виводить на ринок 5 власних технологій: що відомо</b><span class="pm-src">Speka · 07.07.2026</span></a></li>
+            <li><a href="https://speka.ua/news/si-dopomagaje-raxuvati-pokupciv-avrora-stvorila-vlasnu-sistemu-dlya-analizu-trafiku-v-magazinax-pnnlr7" target="_blank" rel="noopener"><b class="pm-ttl">ШІ допомагає рахувати покупців: «Аврора» створила власну систему аналізу трафіку</b><span class="pm-src">Speka · 18.06.2026</span></a></li>
+          </ul>
+        </div>
+
+        <div class="press-group">
+          <h4 class="pg-title">Контроль генераторів</h4>
+          <ul class="pg-list">
+            <li><a href="https://interfax.com.ua/news/economic/1158770.html" target="_blank" rel="noopener"><b class="pm-ttl">«Аврора» запустила власну платформу моніторингу роботи генераторів (Avrora G.C.S.)</b><span class="pm-src">Interfax-Україна · 13.04.2026</span></a></li>
+            <li><a href="https://rau.ua/news/generator-control-system-u-merezhi-avrora/" target="_blank" rel="noopener"><b class="pm-ttl">Generator Control System: у мережі «Аврора» розробили власну платформу моніторингу роботи генераторів</b><span class="pm-src">RAU · 13.04.2026</span></a></li>
+            <li><a href="https://allretail.ua/news/81455-avrora-rozrobila-vlasnu-platformu-monitoringu-roboti-generatoriv" target="_blank" rel="noopener"><b class="pm-ttl">«Аврора» розробила власну платформу моніторингу роботи генераторів</b><span class="pm-src">AllRetail</span></a></li>
+            <li><a href="https://uazmi.org/news/post/ce976770ada83b5efc37ec332bae9c33" target="_blank" rel="noopener"><b class="pm-ttl">«Аврора» запустила платформу моніторингу роботи генераторів</b><span class="pm-src">UAZMI</span></a></li>
+          </ul>
+        </div>
+
+        <div class="press-group">
+          <h4 class="pg-title">єКадри</h4>
+          <ul class="pg-list">
+            <li><a href="https://thepage.ua/ua/news/avrora-zapustila-zastosunok-yekadri-dlya-pracivnikiv" target="_blank" rel="noopener"><b class="pm-ttl">«Аврора» запустила застосунок «єКадри» для працівників</b><span class="pm-src">The Page</span></a></li>
+            <li><a href="https://speka.ua/news/neocikuvanii-rozrobnik-avrora-predstavila-mobilnii-zastosunok-jekadri-vm4km3" target="_blank" rel="noopener"><b class="pm-ttl">Неочікуваний розробник: «Аврора» представила мобільний застосунок «єКадри»</b><span class="pm-src">Speka</span></a></li>
+            <li><a href="https://ua-retail.com/2026/03/avrora-zapustyla-servis-iekadry-dlia-sproshchennia-dokumentoobihu/" target="_blank" rel="noopener"><b class="pm-ttl">«Аврора» запустила сервіс «єКадри» для спрощення документообігу</b><span class="pm-src">UA-Retail · 03.2026</span></a></li>
+            <li><a href="https://rau.ua/news/avrora-zapustyla-servis-yekadry/" target="_blank" rel="noopener"><b class="pm-ttl">Відпустка, довідка і зміна реквізитів за пару хвилин: «Аврора» запустила сервіс «єКадри»</b><span class="pm-src">RAU</span></a></li>
+            <li><a href="https://trademaster.ua/news/38243" target="_blank" rel="noopener"><b class="pm-ttl">«Аврора» представила мобільний застосунок «єКадри»</b><span class="pm-src">TradeMaster</span></a></li>
+          </ul>
+        </div>
+
+        <div class="press-group">
+          <h4 class="pg-title">R&amp;D-команда та студенти</h4>
+          <ul class="pg-list">
+            <li><a href="https://rau.ua/novyni/novini-partneriv/avrora-rozshirjuie-r-d-komandu/" target="_blank" rel="noopener"><b class="pm-ttl">«Аврора» розширює R&amp;D команду: залучає студентів до реальних проєктів</b><span class="pm-src">RAU · 22.08.2025</span></a></li>
+            <li><a href="https://dev.ua/news/avrora-rozshyriuie-rd-komandu-iak-kompaniia-zaluchaie-studentiv-do-realnykh-proiektiv-1755690275" target="_blank" rel="noopener"><b class="pm-ttl">«Аврора» розширює R&amp;D команду: як компанія залучає студентів до реальних проєктів</b><span class="pm-src">dev.ua · 08.2025</span></a></li>
+            <li><a href="https://hmarochos.kiev.ua/2025/09/04/studenty-litnoyi-shkoly-aurora-students-rozpochaly-stazhuvannya-v-merezhi-avrora/" target="_blank" rel="noopener"><b class="pm-ttl">Студенти літньої школи AURORA STUDENTS розпочали стажування в мережі «Аврора»</b><span class="pm-src">Хмарочос · 04.09.2025</span></a></li>
+            <li><a href="https://happymonday.ua/yak-avrora-zaluchaye-studentiv" target="_blank" rel="noopener"><b class="pm-ttl">Молодь у R&amp;D: як «Аврора» залучає студентів до інноваційних проєктів</b><span class="pm-src">Happy Monday · 08.09.2025</span></a></li>
+            <li><a href="https://happymonday.ua/aurora-students-2025" target="_blank" rel="noopener"><b class="pm-ttl">«Аврора» запрошує студентів до літньої школи AURORA STUDENTS</b><span class="pm-src">Happy Monday</span></a></li>
+          </ul>
+        </div>
+
       </div>
     </div>
   </div></section>
@@ -932,7 +960,7 @@ const T={
     cmReh:"Retail Expo 2026",cmRep:"Олександр Кустреюк, керівник програми проєктів із діджиталізації, представив досвід «Аврори» — кейс «Масштаб без хаосу: як зібрати 17 000 людей на одній платформі»: створення єдиного цифрового простору команди, що виріс зі звичайного сервісу відпусток в омніканальну платформу.",cmRem:"Retail Expo · 29–30.10.2026",
     cm9h:"RAU Expo 2026",cm9p:"Розповідали про технології, що розвивають бізнес, і показали власні 4 R&D-продукти «Аврори».",cm9m:"RAU Expo · 10–11.06.2026",cm9l:"Дивитися стенд →",
     cm10h:"Форум підприємців 2026",cm10p:"Говорили про співпрацю бізнесу з R&D «Аврори» — формати партнерства й спільної розробки.",cm10m:"Форум підприємців · 26–27.06.2026",cm10l:"Перейти на форум →",
-    pressKick:"Преса про нас",pressGo:"Читати →",
+    pressKick:"Преса та медіа про нас",pressGo:"Читати →",
     svEyebrow:"Анкета",svTitle:"З якої задачі почнемо співпрацю?",svLead:"Кілька запитань, щоб зрозуміти ваш контекст і запропонувати формат співпраці.",svName:"Ім'я",svSurname:'Прізвище <span class="field-opt">(за бажанням)</span>',svCompany:"Компанія",svRole:'Ваша роль / посада <span class="field-opt">(за бажанням)</span>',svPhone:"Номер телефону",svEmail:"Пошта",svContact:"Як зручніше зв'язатися?",svInterested:"Які з готових рішень зацікавили?",svHintMany:"(можна обрати кілька)",svCoop:"Який формат співпраці вам цікавий?",svCantFind:"Що з рішень/продуктів не можете знайти?",svNeedNow:"Який процес зараз найбільше гальмує ваше масштабування?",svPlanYear:"Які задачі плануєте розглядати протягом року?",svSubmit:"Надіслати",svDone:"Дякуємо! Ми зв'яжемося з вами найближчим часом.",
     ctaH:'Перетворюємо технології на <span class="y">конкурентну перевагу</span>.',ctaSub:"Адаптуємо чи створимо рішення для вас або разом з вами.",ctaForm:"<b>Зв'язатися з командою</b><small>Анкета</small>",ctaSol:"Переглянути продукти",ctaWrite:"<b>Написати нам</b><small>rnd@avrora.ua</small>",views:"Переглядів сайту",
     foot:'© 2026 <b>Avrora R&D</b> · Департамент R&D мережі мультимаркетів «Аврора» · <a href="mailto:rnd@avrora.ua"><b>rnd@avrora.ua</b></a> · <a href="https://avrora.ua" target="_blank" rel="noopener">avrora.ua</a>'
@@ -991,7 +1019,7 @@ const T={
     cmReh:"Retail Expo 2026",cmRep:"Oleksandr Kustreiuk, head of the digitalization programme, shared Avrora's experience — the case “Scale without chaos: how to bring 17,000 people onto one platform”: building a single digital workspace that grew from a simple vacation service into an omnichannel platform.",cmRem:"Retail Expo · 29–30.10.2026",
     cm9h:"RAU Expo 2026",cm9p:"We talked about technologies that grow business and showcased Avrora's own 4 R&D products.",cm9m:"RAU Expo · 10–11.06.2026",cm9l:"See the stand →",
     cm10h:"Entrepreneurs' Forum 2026",cm10p:"We discussed business cooperation with Avrora R&D — partnership and co-development formats.",cm10m:"Entrepreneurs' Forum · 26–27.06.2026",cm10l:"Open the forum →",
-    pressKick:"Press about us",pressGo:"Read →",
+    pressKick:"Press &amp; media about us",pressGo:"Read →",
     svEyebrow:"Survey",svTitle:"Which challenge should we start with?",svLead:"A few questions to understand your context and propose a partnership format.",svName:"Name",svSurname:'Surname <span class="field-opt">(optional)</span>',svCompany:"Company",svRole:'Your role / position <span class="field-opt">(optional)</span>',svPhone:"Phone number",svEmail:"Email",svContact:"Preferred way to reach you",svInterested:"Which ready-made solutions interested you?",svHintMany:"(choose several)",svCoop:"Which partnership format interests you?",svCantFind:"What solutions/products are you missing?",svNeedNow:"Which process is slowing your scaling the most right now?",svPlanYear:"Which challenges do you plan to consider within the year?",svSubmit:"Submit",svDone:"Thank you! We'll get in touch shortly.",
     ctaH:'We turn technology into a <span class="y">competitive advantage</span>.',ctaSub:"We'll adapt or build a solution for you — or together with you.",ctaForm:"<b>Contact the team</b><small>Survey</small>",ctaSol:"View products",ctaWrite:"<b>Contact us</b><small>rnd@avrora.ua</small>",views:"Site views",
     foot:'© 2026 <b>Avrora R&D</b> · R&D department of the Avrora multimarket network · <a href="mailto:rnd@avrora.ua"><b>rnd@avrora.ua</b></a> · <a href="https://avrora.ua" target="_blank" rel="noopener">avrora.ua</a>'
