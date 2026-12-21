@@ -164,17 +164,21 @@
   .press-groups{display:grid;grid-template-columns:1fr 1fr;gap:26px 44px;margin-top:20px}
   .press-group{min-width:0}
   .pg-title{font-size:12.5px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;color:var(--grey);margin:0 0 12px;padding-bottom:9px;border-bottom:1px solid var(--line)}
-  .pg-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:13px}
-  .pg-list a{display:block;text-decoration:none}
+  .pg-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:15px}
+  .pg-list>li>a{display:block;text-decoration:none}
   .pm-ttl{display:block;font-size:14.5px;font-weight:600;color:var(--ink);line-height:1.4}
+  .pg-list>li>a:hover .pm-ttl{color:#c9a800}
+  html[data-theme="night"] .pg-list>li>a:hover .pm-ttl{color:#ffdd00}
   .pm-src{display:block;margin-top:3px;font-size:12px;font-weight:700;color:var(--grey)}
-  .pg-list a:hover .pm-ttl{color:#c9a800}
-  html[data-theme="night"] .pg-list a:hover .pm-ttl{color:#ffdd00}
+  .pm-srcs{display:block;margin-top:5px;font-size:12.5px;color:var(--grey);line-height:1.7}
+  .pm-srcs a{color:var(--grey);font-weight:700;text-decoration:none;white-space:nowrap}
+  .pm-srcs a:hover{color:#c9a800}
+  html[data-theme="night"] .pm-srcs a:hover{color:#ffdd00}
   @media(max-width:700px){.press-groups{grid-template-columns:1fr;gap:22px}}
   .press-toggle{display:inline-flex;align-items:center;gap:10px;background:transparent;border:0;cursor:pointer;font-family:inherit;padding:4px 0}
   .press-caret{font-size:13px;color:var(--grey);transition:transform .2s}
   .press-wrap:not(.collapsed) .press-caret{transform:rotate(180deg)}
-  .press-wrap.collapsed .press-grid{display:none}
+  .press-wrap.collapsed .press-groups{display:none}
   .press-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:18px}
   .press-tile{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;transition:.15s}
   .press-tile:hover{border-color:var(--yel);transform:translateY(-2px)}
@@ -757,44 +761,62 @@
         </div>
       </div>
     </div>
-    <div class="press-wrap">
-      <span class="kicker" data-i="pressKick">Преса та медіа про нас</span>
+    <div class="press-wrap collapsed" hidden>
+      <button class="press-toggle" type="button" aria-expanded="false" onclick="var w=this.closest('.press-wrap');var o=w.classList.toggle('collapsed');this.setAttribute('aria-expanded',(!o).toString())">
+        <span class="kicker" data-i="pressKick">Преса та медіа про нас</span>
+        <span class="press-caret" aria-hidden="true">▾</span>
+      </button>
       <div class="press-groups">
-
-        <div class="press-group">
-          <h4 class="pg-title">Відео</h4>
-          <ul class="pg-list">
-            <li><a href="https://www.youtube.com/watch?v=gLRtKnA3w80" target="_blank" rel="noopener"><b class="pm-ttl">Вайбкодинг: революція в IT чи катастрофа для безпеки даних? Чесний розбір</b><span class="pm-src">dev.ua · подкаст · 27.08.2026</span></a></li>
-            <li><a href="https://www.youtube.com/watch?v=3w70Nds-TVM" target="_blank" rel="noopener"><b class="pm-ttl">Нова ЕКОНОМІЧНА РЕАЛЬНІСТЬ! Як бізнес в Україні бореться за клієнтів під час війни</b><span class="pm-src">Апостроф TV · RAU Expo · 15.06.2026</span></a></li>
-          </ul>
-        </div>
-
-        <div class="press-group">
-          <h4 class="pg-title">Продукти та R&amp;D</h4>
-          <ul class="pg-list">
-            <li><a href="https://speka.ua/news/vid-pidraxunku-pokupciv-do-grafikiv-personalu-yaki-korisni-rozrobki-dlya-biznesu-stvorila-avrora-v5x54q" target="_blank" rel="noopener"><b class="pm-ttl">«Аврора» виводить на ринок 5 власних технологій: що відомо</b><span class="pm-src">Speka · 07.07.2026</span></a></li>
-            <li><a href="https://speka.ua/news/si-dopomagaje-raxuvati-pokupciv-avrora-stvorila-vlasnu-sistemu-dlya-analizu-trafiku-v-magazinax-pnnlr7" target="_blank" rel="noopener"><b class="pm-ttl">ШІ допомагає рахувати покупців: «Аврора» створила власну систему аналізу трафіку</b><span class="pm-src">Speka · 18.06.2026</span></a></li>
-          </ul>
-        </div>
 
         <div class="press-group">
           <h4 class="pg-title">Контроль генераторів</h4>
           <ul class="pg-list">
-            <li><a href="https://interfax.com.ua/news/economic/1158770.html" target="_blank" rel="noopener"><b class="pm-ttl">«Аврора» запустила власну платформу моніторингу роботи генераторів (Avrora G.C.S.)</b><span class="pm-src">Interfax-Україна · 13.04.2026</span></a></li>
-            <li><a href="https://rau.ua/news/generator-control-system-u-merezhi-avrora/" target="_blank" rel="noopener"><b class="pm-ttl">Generator Control System: у мережі «Аврора» розробили власну платформу моніторингу роботи генераторів</b><span class="pm-src">RAU · 13.04.2026</span></a></li>
-            <li><a href="https://allretail.ua/news/81455-avrora-rozrobila-vlasnu-platformu-monitoringu-roboti-generatoriv" target="_blank" rel="noopener"><b class="pm-ttl">«Аврора» розробила власну платформу моніторингу роботи генераторів</b><span class="pm-src">AllRetail</span></a></li>
-            <li><a href="https://uazmi.org/news/post/ce976770ada83b5efc37ec332bae9c33" target="_blank" rel="noopener"><b class="pm-ttl">«Аврора» запустила платформу моніторингу роботи генераторів</b><span class="pm-src">UAZMI</span></a></li>
+            <li><span class="pm-ttl">«Аврора» розробила власну платформу моніторингу роботи генераторів (Generator Control System)</span><span class="pm-srcs"><a href="https://www.ucsc.org.ua/avrora-zapustyla-vlasnu-platformu-monitoryngu-roboty-generatoriv-yak-cze-praczyuye/" target="_blank" rel="noopener">UCSC · 13.04</a> · <a href="https://rau.ua/news/generator-control-system-u-merezhi-avrora/" target="_blank" rel="noopener">RAU</a> · <a href="https://interfax.com.ua/news/economic/1158770.html" target="_blank" rel="noopener">Interfax</a> · <a href="https://business.org.ua/business/avrora-zapustyla-platformu-monitorynhu-heneratoriv-iak-pratsiuie-avrora-g-c-s/" target="_blank" rel="noopener">Business.org.ua</a> · <a href="https://delo.ua/news/minimizaciya-vtrat-ta-kontrol-avrora-rozrobila-platformu-dlya-upravlinnya-vlasnimi-generatorami-463633/" target="_blank" rel="noopener">Delo</a> · <a href="https://uazmi.org/news/post/ce976770ada83b5efc37ec332bae9c33" target="_blank" rel="noopener">UAZMI</a> · <a href="https://speka.ua/news/zovto-cervoni-keruvatimut-generatorami-v-magazinax-z-odnogo-centru-yak-pracyuje-nova-sistema-v-avrori-p01jgy" target="_blank" rel="noopener">Speka</a> · <a href="https://finteco.com.ua/article/37185-merezha-avrora-zapustyla-vlasnu-it-platformu-dlia-upravlinnia-tysiachamy-heneratoriv-iak-vona-pratsiuie/" target="_blank" rel="noopener">Finteco</a> · <a href="https://www.fixygen.ua/news/20260413/merezha-avrora-zapustila-sistemu-kontrolyu-generatoriv-dlya-18-tis-magaziniv.html" target="_blank" rel="noopener">Fixygen</a> · <a href="https://mynewsua.com/4/3770149/" target="_blank" rel="noopener">MyNewsUA</a> · <a href="https://allretail.ua/news/81455-avrora-rozrobila-vlasnu-platformu-monitoringu-roboti-generatoriv" target="_blank" rel="noopener">AllRetail · 14.04</a></span></li>
+          </ul>
+        </div>
+
+        <div class="press-group">
+          <h4 class="pg-title">ШІ-екосистема «Аврори»</h4>
+          <ul class="pg-list">
+            <li><span class="pm-ttl">«Кожен співробітник — може стати розробником»: як мережа «Аврора» будує ШІ-екосистему для 17 000 людей</span><span class="pm-srcs"><a href="https://dev.ua/news/avrora-tekst-1788789338" target="_blank" rel="noopener">dev.ua · 08.09</a> · <a href="https://cases.media/en/article/kozhen-spivrobitnik-mozhe-stati-rozrobnikom-yak-merezha-avrora-buduye-shi-ekosistemu-dlya-17-000-lyudei" target="_blank" rel="noopener">Cases · 12.09</a></span></li>
+          </ul>
+        </div>
+
+        <div class="press-group">
+          <h4 class="pg-title">Аналітика трафіку</h4>
+          <ul class="pg-list">
+            <li><a href="https://speka.ua/news/si-dopomagaje-raxuvati-pokupciv-avrora-stvorila-vlasnu-sistemu-dlya-analizu-trafiku-v-magazinax-pnnlr7" target="_blank" rel="noopener"><b class="pm-ttl">«Аврора» створила власну систему для аналізу трафіку в магазинах</b><span class="pm-src">Speka · 17.06.2026</span></a></li>
+            <li><a href="https://speka.ua/news/vid-pidraxunku-pokupciv-do-grafikiv-personalu-yaki-korisni-rozrobki-dlya-biznesu-stvorila-avrora-v5x54q" target="_blank" rel="noopener"><b class="pm-ttl">Від підрахунку покупців до графіків персоналу: які корисні розробки для бізнесу створила «Аврора»</b><span class="pm-src">Speka · 07.07.2026</span></a></li>
           </ul>
         </div>
 
         <div class="press-group">
           <h4 class="pg-title">єКадри</h4>
           <ul class="pg-list">
-            <li><a href="https://thepage.ua/ua/news/avrora-zapustila-zastosunok-yekadri-dlya-pracivnikiv" target="_blank" rel="noopener"><b class="pm-ttl">«Аврора» запустила застосунок «єКадри» для працівників</b><span class="pm-src">The Page</span></a></li>
-            <li><a href="https://speka.ua/news/neocikuvanii-rozrobnik-avrora-predstavila-mobilnii-zastosunok-jekadri-vm4km3" target="_blank" rel="noopener"><b class="pm-ttl">Неочікуваний розробник: «Аврора» представила мобільний застосунок «єКадри»</b><span class="pm-src">Speka</span></a></li>
-            <li><a href="https://ua-retail.com/2026/03/avrora-zapustyla-servis-iekadry-dlia-sproshchennia-dokumentoobihu/" target="_blank" rel="noopener"><b class="pm-ttl">«Аврора» запустила сервіс «єКадри» для спрощення документообігу</b><span class="pm-src">UA-Retail · 03.2026</span></a></li>
-            <li><a href="https://rau.ua/news/avrora-zapustyla-servis-yekadry/" target="_blank" rel="noopener"><b class="pm-ttl">Відпустка, довідка і зміна реквізитів за пару хвилин: «Аврора» запустила сервіс «єКадри»</b><span class="pm-src">RAU</span></a></li>
-            <li><a href="https://trademaster.ua/news/38243" target="_blank" rel="noopener"><b class="pm-ttl">«Аврора» представила мобільний застосунок «єКадри»</b><span class="pm-src">TradeMaster</span></a></li>
+            <li><a href="https://retailers.ua/news/poglyad-eksperta/yak-avrora-tsifrovizuvala-kadroviy-dokumentoobig-i-skorotila-oformlennya-vidpustki-do-44-hvilin" target="_blank" rel="noopener"><b class="pm-ttl">Із 86 годин до 44 хвилин: як «Аврора» цифровізує кадровий документообіг (колонка Олександра Кустреюка)</b><span class="pm-src">Retailers · 10.12.2026</span></a></li>
+            <li><span class="pm-ttl">Оформити відпустку, змінити реквізити чи взяти довідку за пару хвилин: «Аврора» запустила сервіс «єКадри»</span><span class="pm-srcs"><a href="https://thepage.ua/ua/news/avrora-zapustila-zastosunok-yekadri-dlya-pracivnikiv" target="_blank" rel="noopener">The Page · 17.03</a> · <a href="https://speka.ua/news/neocikuvanii-rozrobnik-avrora-predstavila-mobilnii-zastosunok-jekadri-vm4km3" target="_blank" rel="noopener">Speka · 17.03</a> · <a href="https://ua-retail.com/2026/03/avrora-zapustyla-servis-iekadry-dlia-sproshchennia-dokumentoobihu/" target="_blank" rel="noopener">UA-Retail · 18.03</a> · <a href="https://rau.ua/news/avrora-zapustyla-servis-yekadry/" target="_blank" rel="noopener">RAU · 18.03</a> · <a href="https://cases.media/en/news/oformiti-vidpustku-zminiti-rekviziti-zarplatnoyi-kartki-chi-vzyati-dovidku-za-paru-khvilin-avrora-zapustila-servis-yekadri" target="_blank" rel="noopener">Cases · 25.03</a> · <a href="https://trademaster.ua/news/38243" target="_blank" rel="noopener">TradeMaster</a></span></li>
+          </ul>
+        </div>
+
+        <div class="press-group">
+          <h4 class="pg-title">ШІ та технології в бізнесі</h4>
+          <ul class="pg-list">
+            <li><a href="https://tech.liga.net/ua/technology/article/yak-i-navishcho-torhovelni-merezhi-rozvyvaiut-svoi-zastosunky-rozbyraiemo-na-prykladi-avrory" target="_blank" rel="noopener"><b class="pm-ttl">Як і навіщо торговельні мережі розвивають свої застосунки — на прикладі «Аврори»</b><span class="pm-src">Liga · 07.02.2026</span></a></li>
+            <li><a href="https://www.youtube.com/watch?v=gLRtKnA3w80" target="_blank" rel="noopener"><b class="pm-ttl">▶ Вайбкодинг: революція в IT чи катастрофа для безпеки даних? Чесний розбір</b><span class="pm-src">DEV · відео · 27.08.2026</span></a></li>
+            <li><a href="https://www.youtube.com/watch?v=3w70Nds-TVM" target="_blank" rel="noopener"><b class="pm-ttl">▶ Нова ЕКОНОМІЧНА РЕАЛЬНІСТЬ! Як бізнес в Україні бореться за клієнтів під час війни</b><span class="pm-src">Апостроф TV · RAU Expo · відео · 15.06.2026</span></a></li>
+            <li><a href="https://drive.google.com/file/d/1EwBmUXwfCINNyUzxUoTAMj5J3-7yzSz7/view" target="_blank" rel="noopener"><b class="pm-ttl">Що рітейли ніколи б не довірили штучному інтелекту?</b><span class="pm-src">AllRetail · 30.09.2026</span></a></li>
+            <li><span class="pm-ttl">Fintech у ритейлі: як фінансові технології змінюють корпоративні закупівлі</span><span class="pm-srcs"><a href="https://retailers.ua/news/poglyad-eksperta/fintech-u-riteyli-yak-finansovi-tehnologiyi-zminyuyut-korporativni-zakupivli" target="_blank" rel="noopener">Retailers · 01.10</a> · <a href="https://cases.media/article/fintech-u-riteili-yak-finansovi-tekhnologiyi-zminyuyut-korporativni-zakupivli" target="_blank" rel="noopener">Cases · 03.11</a></span></li>
+            <li><a href="https://www.youtube.com/watch?v=_1oZjSHr8IU" target="_blank" rel="noopener"><b class="pm-ttl">▶ Як технології змінюють український бізнес: «Аврора», Vodafone, NOVUS, «Укрнафта», «Нова пошта»</b><span class="pm-src">NeVODA · відео · 11.11.2026</span></a></li>
+            <li><span class="pm-ttl">ШІ для складних задач: як «Нова пошта», ДТЕК, Kernel, «Аврора» та інші використовують модель Anthropic</span><span class="pm-srcs"><a href="https://forbes.ua/innovations/si-dlia-skladnix-zadac-iak-nova-posta-dtek-kernel-avrora-ta-insi-ukrayinski-kompaniyi-vikoristovuiut-model-vid-anthropic-i-comu-ne-robliat-na-neyi-golovnu-stavku-20112026-43922" target="_blank" rel="noopener">Forbes · 20.11</a> · <a href="https://abiznes.com.ua/claude-v-ukrainskomu-biznesi-iak-nova-poshta-dtek-kernel-ta-avrora-intehruvaly-shi-vid-anthropic-17472/" target="_blank" rel="noopener">Abiznes · 20.11</a> · <a href="https://galera.news/shtuchnyy-intelekt-v-ukrainskomu-biznesi-iak-kompanii-vykorystovuiut-claude-28805/" target="_blank" rel="noopener">Galera · 23.11</a></span></li>
+          </ul>
+        </div>
+
+        <div class="press-group">
+          <h4 class="pg-title">RAU Awards 2026</h4>
+          <ul class="pg-list">
+            <li><span class="pm-ttl">RAU Awards-2026: кращі ритейлери та ТРЦ України у 2026 році</span><span class="pm-srcs"><a href="https://rau.ua/news/rau-awards-2026-krashchi-ryteyilery-ta-trtc-ukrayiny-u-2026-rotci/" target="_blank" rel="noopener">RAU · 03.12</a> · <a href="https://tovar.media/rau-awards-2026-nazvano-najkrashhyh-rytejleriv-i-trcz-ukrayiny/" target="_blank" rel="noopener">Tovar.media · 04.12</a> · <a href="https://businessstory.com.ua/news/nazvano-peremozhcziv-rau-awards-2026-sered-rytejleriv-i-trcz/" target="_blank" rel="noopener">Business Story · 04.12</a></span></li>
+            <li><a href="https://rau.ua/news/rau-awards-2026-ix-tceremoniia-nagorodzhennia-krashchykh-ryteyileriv-ta-trtc-ukrayiny-fotoreportazh/" target="_blank" rel="noopener"><b class="pm-ttl">RAU Awards-2026: IX церемонія нагородження кращих ритейлерів та ТРЦ (фоторепортаж)</b><span class="pm-src">RAU · 04.12.2026</span></a></li>
+            <li><a href="https://rau.ua/news/rau-awards-2026-proyekty-iaki-pryvely-do-peremog/" target="_blank" rel="noopener"><b class="pm-ttl">RAU Awards 2026: проєкти, які привели ритейлерів та ТРЦ до перемог</b><span class="pm-src">RAU · 08.12.2026</span></a></li>
           </ul>
         </div>
 
