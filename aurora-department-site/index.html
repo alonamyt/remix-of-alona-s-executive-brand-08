@@ -165,7 +165,9 @@
   .comm-body .meta{font-size:11.5px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--grey)}
   .comm-body a.clink{font-weight:700;color:#c9a800;cursor:pointer;width:fit-content}
   html[data-theme="night"] .comm-body a.clink{color:#ffdd00}
-  .press-wrap{margin-top:34px}
+  .press-wrap{margin-top:40px;border-top:1px solid var(--line);padding-top:24px}
+  .press-toggle:hover .kicker{color:var(--ink)}
+  .press-toggle:hover .press-caret{color:var(--ink)}
   .press-groups{display:grid;grid-template-columns:1fr 1fr;gap:26px 44px;margin-top:20px}
   .press-group{min-width:0}
   .pg-title{font-size:12.5px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;color:var(--grey);margin:0 0 12px;padding-bottom:9px;border-bottom:1px solid var(--line)}
@@ -816,7 +818,7 @@
         </div>
       </div>
     </div>
-    <div class="press-wrap collapsed" hidden>
+    <div class="press-wrap collapsed">
       <button class="press-toggle" type="button" aria-expanded="false" onclick="var w=this.closest('.press-wrap');var o=w.classList.toggle('collapsed');this.setAttribute('aria-expanded',(!o).toString())">
         <span class="kicker" data-i="pressKick">Преса та медіа про нас</span>
         <span class="press-caret" aria-hidden="true">▾</span>
