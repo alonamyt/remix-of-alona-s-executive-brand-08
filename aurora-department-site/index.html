@@ -172,15 +172,17 @@
   .press-group{min-width:0}
   .pg-title{font-size:12.5px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;color:var(--grey);margin:0 0 12px;padding-bottom:9px;border-bottom:1px solid var(--line)}
   .pg-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:15px}
-  .pg-list>li>a{display:block;text-decoration:none}
-  .pm-ttl{display:block;font-size:14.5px;font-weight:600;color:var(--ink);line-height:1.4}
-  .pg-list>li>a:hover .pm-ttl{color:#c9a800}
-  html[data-theme="night"] .pg-list>li>a:hover .pm-ttl{color:#ffdd00}
+  .pg-list>li>a{display:block;text-decoration:none;cursor:pointer}
+  .pm-ttl{display:block;font-size:14.5px;font-weight:600;color:var(--ink);line-height:1.4;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-color:rgba(201,168,0,.4)}
+  .pg-list>li>a:hover .pm-ttl{color:#c9a800;text-decoration-color:#c9a800}
+  html[data-theme="night"] .pm-ttl{text-decoration-color:rgba(255,221,0,.45)}
+  html[data-theme="night"] .pg-list>li>a:hover .pm-ttl{color:#ffdd00;text-decoration-color:#ffdd00}
   .pm-src{display:block;margin-top:3px;font-size:12px;font-weight:700;color:var(--grey)}
-  .pm-srcs{display:block;margin-top:5px;font-size:12.5px;color:var(--grey);line-height:1.7}
-  .pm-srcs a{color:var(--grey);font-weight:700;text-decoration:none;white-space:nowrap}
-  .pm-srcs a:hover{color:#c9a800}
-  html[data-theme="night"] .pm-srcs a:hover{color:#ffdd00}
+  .pm-srcs{display:block;margin-top:5px;font-size:12.5px;color:var(--grey);line-height:1.85}
+  .pm-srcs a{color:#c9a800;font-weight:700;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px;white-space:nowrap;cursor:pointer}
+  .pm-srcs a:hover{color:#8a7400;text-decoration-thickness:2px}
+  html[data-theme="night"] .pm-srcs a{color:#ffdd00}
+  html[data-theme="night"] .pm-srcs a:hover{color:#fff0a0}
   @media(max-width:700px){.press-groups{grid-template-columns:1fr;gap:22px}}
   .press-toggle{display:inline-flex;align-items:center;gap:10px;background:transparent;border:0;cursor:pointer;font-family:inherit;padding:4px 0}
   .press-caret{font-size:13px;color:var(--grey);transition:transform .2s}
@@ -828,7 +830,7 @@
         <div class="press-group">
           <h4 class="pg-title">Контроль генераторів</h4>
           <ul class="pg-list">
-            <li><span class="pm-ttl">«Аврора» розробила власну платформу моніторингу роботи генераторів (Generator Control System)</span><span class="pm-srcs"><a href="https://www.ucsc.org.ua/avrora-zapustyla-vlasnu-platformu-monitoryngu-roboty-generatoriv-yak-cze-praczyuye/" target="_blank" rel="noopener">UCSC · 13.04</a> · <a href="https://rau.ua/news/generator-control-system-u-merezhi-avrora/" target="_blank" rel="noopener">RAU</a> · <a href="https://interfax.com.ua/news/economic/1158770.html" target="_blank" rel="noopener">Interfax</a> · <a href="https://business.org.ua/business/avrora-zapustyla-platformu-monitorynhu-heneratoriv-iak-pratsiuie-avrora-g-c-s/" target="_blank" rel="noopener">Business.org.ua</a> · <a href="https://delo.ua/news/minimizaciya-vtrat-ta-kontrol-avrora-rozrobila-platformu-dlya-upravlinnya-vlasnimi-generatorami-463633/" target="_blank" rel="noopener">Delo</a> · <a href="https://uazmi.org/news/post/ce976770ada83b5efc37ec332bae9c33" target="_blank" rel="noopener">UAZMI</a> · <a href="https://speka.ua/news/zovto-cervoni-keruvatimut-generatorami-v-magazinax-z-odnogo-centru-yak-pracyuje-nova-sistema-v-avrori-p01jgy" target="_blank" rel="noopener">Speka</a> · <a href="https://finteco.com.ua/article/37185-merezha-avrora-zapustyla-vlasnu-it-platformu-dlia-upravlinnia-tysiachamy-heneratoriv-iak-vona-pratsiuie/" target="_blank" rel="noopener">Finteco</a> · <a href="https://www.fixygen.ua/news/20260413/merezha-avrora-zapustila-sistemu-kontrolyu-generatoriv-dlya-18-tis-magaziniv.html" target="_blank" rel="noopener">Fixygen</a> · <a href="https://mynewsua.com/4/3770149/" target="_blank" rel="noopener">MyNewsUA</a> · <a href="https://allretail.ua/news/81455-avrora-rozrobila-vlasnu-platformu-monitoringu-roboti-generatoriv" target="_blank" rel="noopener">AllRetail · 14.04</a></span></li>
+            <li><span class="pm-ttl">«Аврора» розробила власну платформу моніторингу роботи генераторів (Generator Control System)</span><span class="pm-srcs"><a href="https://rau.ua/news/generator-control-system-u-merezhi-avrora/" target="_blank" rel="noopener">RAU · 13.04</a> · <a href="https://interfax.com.ua/news/economic/1158770.html" target="_blank" rel="noopener">Interfax</a> · <a href="https://business.org.ua/business/avrora-zapustyla-platformu-monitorynhu-heneratoriv-iak-pratsiuie-avrora-g-c-s/" target="_blank" rel="noopener">Business.org.ua</a> · <a href="https://delo.ua/news/minimizaciya-vtrat-ta-kontrol-avrora-rozrobila-platformu-dlya-upravlinnya-vlasnimi-generatorami-463633/" target="_blank" rel="noopener">Delo</a> · <a href="https://speka.ua/news/zovto-cervoni-keruvatimut-generatorami-v-magazinax-z-odnogo-centru-yak-pracyuje-nova-sistema-v-avrori-p01jgy" target="_blank" rel="noopener">Speka</a> · <a href="https://finteco.com.ua/article/37185-merezha-avrora-zapustyla-vlasnu-it-platformu-dlia-upravlinnia-tysiachamy-heneratoriv-iak-vona-pratsiuie/" target="_blank" rel="noopener">Finteco</a> · <a href="https://www.fixygen.ua/news/20260413/merezha-avrora-zapustila-sistemu-kontrolyu-generatoriv-dlya-18-tis-magaziniv.html" target="_blank" rel="noopener">Fixygen</a> · <a href="https://mynewsua.com/4/3770149/" target="_blank" rel="noopener">MyNewsUA</a> · <a href="https://allretail.ua/news/81455-avrora-rozrobila-vlasnu-platformu-monitoringu-roboti-generatoriv" target="_blank" rel="noopener">AllRetail · 14.04</a></span></li>
           </ul>
         </div>
 
