@@ -151,6 +151,11 @@
   .comm-main{width:100%;height:300px;object-fit:contain;border-radius:12px;background:var(--card);cursor:zoom-in;display:block}
   .comm-media[data-gal="forbesu"] .comm-main{object-fit:cover;object-position:center 62%}
   .comm-media[data-gal="pmday"] .comm-main{object-fit:cover;object-position:center 28%}
+  .comm-video{position:relative;cursor:pointer}
+  .comm-video .comm-main{object-fit:cover;cursor:pointer}
+  .vplay{position:absolute;inset:0;margin:auto;width:66px;height:66px;border-radius:50%;background:rgba(226,0,26,.92);color:#fff;font-size:25px;line-height:1;display:grid;place-items:center;padding-left:5px;box-shadow:0 8px 24px rgba(0,0,0,.28);transition:.15s;pointer-events:none}
+  .comm-video:hover .vplay{transform:scale(1.09);background:#E2001A}
+  .comm-video:hover .comm-main{filter:brightness(.95)}
   .comm-thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
   .comm-thumb{position:relative;height:62px;border:0;padding:0;border-radius:9px;background-size:cover;background-position:center 22%;cursor:pointer;overflow:hidden}
   .comm-thumb .more-count{position:absolute;inset:0;display:grid;place-items:center;background:rgba(10,20,40,.62);color:#fff;font-weight:800;font-size:15px}
@@ -647,6 +652,42 @@
         </div>
       </div>
       <div class="comm-card">
+        <a class="comm-media comm-video" href="https://www.youtube.com/watch?v=gLRtKnA3w80" target="_blank" rel="noopener">
+          <img class="comm-main" src="community/video-vibecoding.jpg" alt="Вайбкодинг — подкаст DEV">
+          <span class="vplay" aria-hidden="true">▶</span>
+        </a>
+        <div class="comm-body">
+          <span class="meta">DEV · подкаст · 27.08.2026</span>
+          <h4>Вайбкодинг: революція в IT чи катастрофа для безпеки даних?</h4>
+          <p>Чесний розбір за участю Олександра Войналовича — про вайбкодинг, швидкість розробки й безпеку даних.</p>
+          <a class="clink" href="https://www.youtube.com/watch?v=gLRtKnA3w80" target="_blank" rel="noopener">Дивитися відео →</a>
+        </div>
+      </div>
+      <div class="comm-card">
+        <a class="comm-media comm-video" href="https://www.youtube.com/watch?v=3w70Nds-TVM" target="_blank" rel="noopener">
+          <img class="comm-main" src="community/video-apostrof.jpg" alt="Апостроф TV — RAU Expo">
+          <span class="vplay" aria-hidden="true">▶</span>
+        </a>
+        <div class="comm-body">
+          <span class="meta">Апостроф TV · RAU Expo · 15.06.2026</span>
+          <h4>Нова економічна реальність: як бізнес в Україні бореться за клієнтів під час війни</h4>
+          <p>Сюжет із RAU Expo з коментарем Олександра Войналовича про технології та клієнтський досвід у ритейлі.</p>
+          <a class="clink" href="https://www.youtube.com/watch?v=3w70Nds-TVM" target="_blank" rel="noopener">Дивитися відео →</a>
+        </div>
+      </div>
+      <div class="comm-card">
+        <a class="comm-media comm-video" href="https://www.youtube.com/watch?v=_1oZjSHr8IU" target="_blank" rel="noopener">
+          <img class="comm-main" src="community/video-nevoda.jpg" alt="NeVODA — технології в українському бізнесі">
+          <span class="vplay" aria-hidden="true">▶</span>
+        </a>
+        <div class="comm-body">
+          <span class="meta">NeVODA · 11.11.2026</span>
+          <h4>Як технології змінюють український бізнес: «Аврора», Vodafone, NOVUS, «Укрнафта», «Нова пошта»</h4>
+          <p>Розмова про те, як великі українські компанії впроваджують технології та ШІ у щоденні процеси.</p>
+          <a class="clink" href="https://www.youtube.com/watch?v=_1oZjSHr8IU" target="_blank" rel="noopener">Дивитися відео →</a>
+        </div>
+      </div>
+      <div class="comm-card">
         <div class="comm-media" data-gal="forbesu"></div>
         <div class="comm-body">
           <span class="meta" data-i="cm12m">Forbes University · серпень 2026</span>
@@ -802,11 +843,8 @@
           <h4 class="pg-title">ШІ та технології в бізнесі</h4>
           <ul class="pg-list">
             <li><a href="https://tech.liga.net/ua/technology/article/yak-i-navishcho-torhovelni-merezhi-rozvyvaiut-svoi-zastosunky-rozbyraiemo-na-prykladi-avrory" target="_blank" rel="noopener"><b class="pm-ttl">Як і навіщо торговельні мережі розвивають свої застосунки — на прикладі «Аврори»</b><span class="pm-src">Liga · 07.02.2026</span></a></li>
-            <li><a href="https://www.youtube.com/watch?v=gLRtKnA3w80" target="_blank" rel="noopener"><b class="pm-ttl">▶ Вайбкодинг: революція в IT чи катастрофа для безпеки даних? Чесний розбір</b><span class="pm-src">DEV · відео · 27.08.2026</span></a></li>
-            <li><a href="https://www.youtube.com/watch?v=3w70Nds-TVM" target="_blank" rel="noopener"><b class="pm-ttl">▶ Нова ЕКОНОМІЧНА РЕАЛЬНІСТЬ! Як бізнес в Україні бореться за клієнтів під час війни</b><span class="pm-src">Апостроф TV · RAU Expo · відео · 15.06.2026</span></a></li>
             <li><a href="https://drive.google.com/file/d/1EwBmUXwfCINNyUzxUoTAMj5J3-7yzSz7/view" target="_blank" rel="noopener"><b class="pm-ttl">Що рітейли ніколи б не довірили штучному інтелекту?</b><span class="pm-src">AllRetail · 30.09.2026</span></a></li>
             <li><span class="pm-ttl">Fintech у ритейлі: як фінансові технології змінюють корпоративні закупівлі</span><span class="pm-srcs"><a href="https://retailers.ua/news/poglyad-eksperta/fintech-u-riteyli-yak-finansovi-tehnologiyi-zminyuyut-korporativni-zakupivli" target="_blank" rel="noopener">Retailers · 01.10</a> · <a href="https://cases.media/article/fintech-u-riteili-yak-finansovi-tekhnologiyi-zminyuyut-korporativni-zakupivli" target="_blank" rel="noopener">Cases · 03.11</a></span></li>
-            <li><a href="https://www.youtube.com/watch?v=_1oZjSHr8IU" target="_blank" rel="noopener"><b class="pm-ttl">▶ Як технології змінюють український бізнес: «Аврора», Vodafone, NOVUS, «Укрнафта», «Нова пошта»</b><span class="pm-src">NeVODA · відео · 11.11.2026</span></a></li>
             <li><span class="pm-ttl">ШІ для складних задач: як «Нова пошта», ДТЕК, Kernel, «Аврора» та інші використовують модель Anthropic</span><span class="pm-srcs"><a href="https://forbes.ua/innovations/si-dlia-skladnix-zadac-iak-nova-posta-dtek-kernel-avrora-ta-insi-ukrayinski-kompaniyi-vikoristovuiut-model-vid-anthropic-i-comu-ne-robliat-na-neyi-golovnu-stavku-20112026-43922" target="_blank" rel="noopener">Forbes · 20.11</a> · <a href="https://abiznes.com.ua/claude-v-ukrainskomu-biznesi-iak-nova-poshta-dtek-kernel-ta-avrora-intehruvaly-shi-vid-anthropic-17472/" target="_blank" rel="noopener">Abiznes · 20.11</a> · <a href="https://galera.news/shtuchnyy-intelekt-v-ukrainskomu-biznesi-iak-kompanii-vykorystovuiut-claude-28805/" target="_blank" rel="noopener">Galera · 23.11</a></span></li>
           </ul>
         </div>
